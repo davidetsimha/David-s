@@ -44,8 +44,9 @@ async function notifyAdminsPaymentIssue(orderId: string, title: string, body: st
 }
 
 /**
- * Notify admins that a paid order has been received. Sent from the server once the
- * payment is approved, so it can't be lost when the customer's browser navigates away.
+ * Notify admins that an order has been paid (they were already notified of the order
+ * itself at creation). Sent from the server once the payment is approved, so it can't
+ * be lost when the customer's browser navigates away.
  * Best-effort only, like notifyAdminsPaymentIssue.
  */
 async function notifyAdminsNewPaidOrder(orderId: string): Promise<void> {
@@ -64,6 +65,8 @@ async function notifyAdminsNewPaidOrder(orderId: string): Promise<void> {
         totalAmount: Number(order?.total_amount ?? 0),
         orderType: order?.order_type,
         pickupDate: order?.pickup_date,
+        // Distinguishes this from the "awaiting payment" notification sent at creation.
+        title: 'Commande payée',
       },
     });
     if (error) {

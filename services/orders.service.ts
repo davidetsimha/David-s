@@ -164,19 +164,19 @@ export async function createOrder(orderData: CreateOrderDTO): Promise<string> {
 
   if (itemsError) throw itemsError;
 
-  // Plateau orders have no payment step: notify admins now. Awaited so the request
-  // isn't cancelled by the redirect that follows (sendPushNotification never throws).
-  // Individual (paid) orders are notified server-side by /api/payment/callback once
-  // the payment is approved.
-  if (order.order_type === 'plateau') {
-    await sendPushNotification({
-      orderId: order.id,
-      customerName: order.customer_name,
-      totalAmount: order.total_amount,
-      orderType: order.order_type,
-      pickupDate: order.pickup_date,
-    });
-  }
+  // Notify admins of every new order. Awaited so the request isn't cancelled by the
+  // redirect that follows (sendPushNotification never throws).
+  // Individual orders still have to be paid: they're flagged as awaiting payment here,
+  // and /api/payment/callback sends a second notification once the payment is approved.
+  // Notifying at creation means admins are warned even if that callback never arrives.
+  await sendPushNotification({
+    orderId: order.id,
+    customerName: order.customer_name,
+    totalAmount: order.total_amount,
+    orderType: order.order_type,
+    pickupDate: order.pickup_date,
+    ...(order.order_type === 'plateau' ? {} : { title: 'Nouvelle commande (paiement en attente)' }),
+  });
 
   return order.id;
 }
@@ -188,6 +188,7 @@ async function sendPushNotification(payload: {
   totalAmount: number;
   orderType: string;
   pickupDate?: string;
+  title?: string;
 }): Promise<void> {
   try {
     const { data, error } = await supabase.functions.invoke('send-push', {
