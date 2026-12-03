@@ -402,7 +402,7 @@
       "address": "כתובת",
       "addressValue": "מרכז ספיר 6, ירושלים",
       "phone": "טלפון",
-      "phoneValue": "058-781-9457 (דוד) | 058-749-5876 (סימה)",
+      "phoneValue": "058-749-5876",
       "email": "אימייל",
       "emailValue": "info@davids-patisserie.co.il",
       "hours": "שעות פעילות",
@@ -414,7 +414,7 @@
     "certification": "בהשגחת בד״ץ בית יוסף",
     "delivery": "משלוחים בירושלים בלבד",
     "address": "מרכז ספיר 6, ירושלים",
-    "phone": "058-781-9457",
+    "phone": "058-749-5876",
     "email": "info@davids-patisserie.co.il"
   },
   "notFound": {

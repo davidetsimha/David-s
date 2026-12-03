@@ -24,7 +24,7 @@ export function ContactInfo() {
       icon: Phone,
       label: t('info.phone'),
       value: t('info.phoneValue'),
-      href: 'tel:0587819457',
+      href: 'tel:0587495876',
     },
     {
       icon: Mail,

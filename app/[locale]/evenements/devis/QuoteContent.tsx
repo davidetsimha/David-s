@@ -59,11 +59,11 @@ export function QuoteContent() {
 
                 <div className="space-y-3">
                   <a
-                    href="tel:+972587819457"
+                    href="tel:+972587495876"
                     className="flex items-center gap-3 text-stone-700 hover:text-gold-700 transition-colors"
                   >
                     <Phone className="w-5 h-5 text-gold-600" />
-                    <span>058-781-9457</span>
+                    <span>058-749-5876</span>
                   </a>
                   <a
                     href="mailto:info@davids-patisserie.co.il"
