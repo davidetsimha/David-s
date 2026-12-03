@@ -4,12 +4,14 @@ import { useState, useEffect } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { MessageCircle, Loader2 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
+import { useSiteContact } from '@/components/providers/SiteContactProvider';
 import type { TimeSlot, EventFormula } from '@/types';
 
 export function FormulasSection() {
   const t = useTranslations();
   const locale = useLocale();
   const isHebrew = locale === 'he';
+  const { whatsappNumber } = useSiteContact();
   const [activeSlot, setActiveSlot] = useState<TimeSlot>('morning');
   const [allFormulas, setAllFormulas] = useState<EventFormula[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -37,7 +39,6 @@ export function FormulasSection() {
 
   const formulas = allFormulas.filter((f) => f.time_slot === activeSlot);
 
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '972587495876';
   const getWhatsappLink = (formula: EventFormula) => {
     const formulaName = isHebrew ? formula.name_he : formula.name_fr;
     const message = encodeURIComponent(

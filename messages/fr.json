@@ -402,7 +402,6 @@
       "address": "Adresse",
       "addressValue": "Centre Sapir 6, Jérusalem",
       "phone": "Téléphone",
-      "phoneValue": "058-749-5876",
       "email": "Email",
       "emailValue": "info@davids-patisserie.co.il",
       "hours": "Horaires d'ouverture",
@@ -414,7 +413,6 @@
     "certification": "Sous supervision Badatz Beit Yossef",
     "delivery": "Livraison à Jérusalem uniquement",
     "address": "Centre Sapir 6, Jérusalem",
-    "phone": "058-749-5876",
     "email": "info@davids-patisserie.co.il"
   },
   "notFound": {

@@ -1,12 +1,12 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-
-const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '972587495876';
+import { useSiteContact } from '@/components/providers/SiteContactProvider';
 
 export function WhatsAppFloatButton() {
   const t = useTranslations('common');
-  const url = `https://wa.me/${WHATSAPP_NUMBER}`;
+  const { whatsappNumber } = useSiteContact();
+  const url = `https://wa.me/${whatsappNumber}`;
 
   return (
     <a

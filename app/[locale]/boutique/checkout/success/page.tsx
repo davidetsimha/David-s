@@ -6,8 +6,8 @@ import { useTranslations, useLocale } from 'next-intl';
 import { CheckCircle, ArrowRight, ArrowLeft, Phone, Clock, AlertCircle, Loader2 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { useCartStore } from '@/stores';
+import { useSiteContact } from '@/components/providers/SiteContactProvider';
 
-const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '058-749-5876';
 const POLLING_INTERVAL = 3000; // 3 secondes
 const POLLING_TIMEOUT = 60000; // 1 minute max
 
@@ -18,6 +18,7 @@ export default function CheckoutSuccessPage() {
   const locale = useLocale();
   const t = useTranslations();
   const { clearCart } = useCartStore();
+  const { phoneDisplay, phoneHref } = useSiteContact();
 
   const orderId = searchParams.get('order_id');
   const type = searchParams.get('type');
@@ -205,9 +206,9 @@ export default function CheckoutSuccessPage() {
         <div className="flex items-center justify-center gap-3 text-sm text-stone-600 mb-8">
           <Phone className="w-4 h-4" />
           <span>{t('common.questions')}</span>
-          <a href={`tel:${WHATSAPP_NUMBER.replace(/\s/g, '')}`}
+          <a href={phoneHref}
             className="text-gold-600 hover:text-gold-700 font-medium">
-            {WHATSAPP_NUMBER}
+            {phoneDisplay}
           </a>
         </div>
 

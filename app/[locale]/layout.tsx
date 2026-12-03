@@ -12,6 +12,8 @@ import { AccessibilityWidget } from '@/components/layout/AccessibilityWidget';
 import { WhatsAppFloatButton } from '@/components/layout/WhatsAppFloatButton';
 import { BoutiqueFloatButton } from '@/components/layout/BoutiqueFloatButton';
 import NextTopLoader from 'nextjs-toploader';
+import { SiteContactProvider } from '@/components/providers/SiteContactProvider';
+import { getSiteContact } from '@/lib/site-contact.server';
 
 type Props = {
   children: React.ReactNode;
@@ -66,10 +68,11 @@ export default async function LocaleLayout({ children, params }: Props) {
     notFound();
   }
 
-  const messages = await getMessages();
+  const [messages, siteContact] = await Promise.all([getMessages(), getSiteContact()]);
 
   return (
     <NextIntlClientProvider messages={messages}>
+      <SiteContactProvider value={siteContact}>
       <NextTopLoader color="#c9a962" height={4} showSpinner={false} shadow="0 0 10px #c9a962, 0 0 5px #c9a962" />
       <ClientLayout>
         <Header />
@@ -81,6 +84,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <BoutiqueFloatButton />
         <WhatsAppFloatButton />
       </ClientLayout>
+      </SiteContactProvider>
     </NextIntlClientProvider>
   );
 }

@@ -2,6 +2,7 @@
 
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useSiteContact } from '@/components/providers/SiteContactProvider';
 
 interface ContactInfoItem {
   icon: typeof MapPin;
@@ -12,6 +13,7 @@ interface ContactInfoItem {
 
 export function ContactInfo() {
   const t = useTranslations('contact');
+  const { phoneDisplay, phoneHref } = useSiteContact();
 
   const contactItems: ContactInfoItem[] = [
     {
@@ -23,8 +25,8 @@ export function ContactInfo() {
     {
       icon: Phone,
       label: t('info.phone'),
-      value: t('info.phoneValue'),
-      href: 'tel:0587495876',
+      value: phoneDisplay,
+      href: phoneHref,
     },
     {
       icon: Mail,

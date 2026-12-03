@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { ROUTES } from '@/config/routes';
+import { useSiteContact } from '@/components/providers/SiteContactProvider';
 
 const quickLinks = [
   { key: 'home', route: ROUTES.HOME },
@@ -21,6 +22,7 @@ const socialLinks = [
 
 export function Footer() {
   const t = useTranslations();
+  const { phoneDisplay, phoneHref } = useSiteContact();
   const year = new Date().getFullYear();
 
   return (
@@ -61,7 +63,11 @@ export function Footer() {
             </h4>
             <address className="not-italic text-sm text-cream-200 space-y-2">
               <p>{t('footer.address')}</p>
-              <p>{t('footer.phone')}</p>
+              <p>
+                <a href={phoneHref} className="hover:text-gold-400 transition-colors">
+                  {phoneDisplay}
+                </a>
+              </p>
               <p>{t('footer.email')}</p>
             </address>
             <div className="flex gap-3 mt-4">

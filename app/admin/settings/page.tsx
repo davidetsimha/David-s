@@ -9,7 +9,7 @@ import type { SiteConfig } from '@/services/config.service'
 const CONFIG_LABELS: Record<string, { label: string; description: string }> = {
   whatsapp_number: {
     label: 'Numero WhatsApp',
-    description: 'Numero de telephone pour le bouton WhatsApp (format international)',
+    description: 'Numero des boutons WhatsApp du site (ex. 058-749-5876). Mis a jour sur le site en 1 minute environ.',
   },
   whatsapp_number_orders: {
     label: 'WhatsApp Commandes',
@@ -17,7 +17,7 @@ const CONFIG_LABELS: Record<string, { label: string; description: string }> = {
   },
   store_phone: {
     label: 'Telephone magasin',
-    description: 'Numero de telephone principal du magasin',
+    description: 'Numero affiche sur le site (pied de page, contact, devis, confirmation de commande). Vide = meme numero que WhatsApp.',
   },
   store_email: {
     label: 'Email magasin',

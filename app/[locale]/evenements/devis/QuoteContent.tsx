@@ -3,9 +3,11 @@
 import { useTranslations } from 'next-intl';
 import { FileText, Phone, Mail } from 'lucide-react';
 import { QuoteRequestForm } from '@/components/events/QuoteRequestForm';
+import { useSiteContact } from '@/components/providers/SiteContactProvider';
 
 export function QuoteContent() {
   const t = useTranslations('quote');
+  const { phoneDisplay, phoneHref } = useSiteContact();
 
   return (
     <div className="min-h-screen bg-cream-50">
@@ -59,11 +61,11 @@ export function QuoteContent() {
 
                 <div className="space-y-3">
                   <a
-                    href="tel:+972587495876"
+                    href={phoneHref}
                     className="flex items-center gap-3 text-stone-700 hover:text-gold-700 transition-colors"
                   >
                     <Phone className="w-5 h-5 text-gold-600" />
-                    <span>058-749-5876</span>
+                    <span>{phoneDisplay}</span>
                   </a>
                   <a
                     href="mailto:info@davids-patisserie.co.il"
