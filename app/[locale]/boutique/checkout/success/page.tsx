@@ -7,7 +7,7 @@ import { CheckCircle, ArrowRight, ArrowLeft, Phone, Clock, AlertCircle, Loader2 
 import { Link } from '@/i18n/navigation';
 import { useCartStore } from '@/stores';
 
-const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '058-781-9457';
+const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '058-749-5876';
 const POLLING_INTERVAL = 3000; // 3 secondes
 const POLLING_TIMEOUT = 60000; // 1 minute max
 
